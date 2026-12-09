@@ -35,7 +35,7 @@ public class CheckLoginServlet extends HttpServlet {
             HttpSession session = request.getSession();
             session.setAttribute("USER_SESSION", loggedInUser);
 
-            response.sendRedirect("test_layout.jsp");
+            response.sendRedirect("HomeServlet");
         } else {
             request.setAttribute("ERROR_MSG", "Invalid username and password");
             request.setAttribute("OLD_USERNAME", username);
