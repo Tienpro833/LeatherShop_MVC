@@ -162,4 +162,66 @@ public class OrderDAO {
         }
         return list;
     }
+
+    // Buổi 10 - Phần A1: Lấy toàn bộ đơn hàng của tất cả khách hàng cho Admin
+    public List<Order> getAllOrders() {
+        List<Order> list = new ArrayList<>();
+        Connection conn = null;
+        PreparedStatement pstmt = null;
+        ResultSet rs = null;
+
+        try {
+            Class.forName("com.mysql.cj.jdbc.Driver");
+            conn = DriverManager.getConnection(DB_URL, DB_USER, DB_PASS);
+            String sql = "SELECT order_id, username, order_date, total_amount, shipping_address, status " +
+                         "FROM orders ORDER BY order_date DESC, order_id DESC";
+            pstmt = conn.prepareStatement(sql);
+            rs = pstmt.executeQuery();
+
+            while (rs.next()) {
+                Order o = new Order();
+                o.setOrderId(rs.getInt("order_id"));
+                o.setUsername(rs.getString("username"));
+                o.setOrderDate(rs.getTimestamp("order_date"));
+                o.setTotalAmount(rs.getDouble("total_amount"));
+                o.setShippingAddress(rs.getString("shipping_address"));
+                o.setStatus(rs.getString("status"));
+                list.add(o);
+            }
+        } catch (Exception e) {
+            e.printStackTrace();
+        } finally {
+            try { if (rs != null) rs.close(); } catch (Exception e) {}
+            try { if (pstmt != null) pstmt.close(); } catch (Exception e) {}
+            try { if (conn != null) conn.close(); } catch (Exception e) {}
+        }
+        return list;
+    }
+
+    // Buổi 10 - Phần A1: Cập nhật trạng thái đơn hàng
+    public boolean updateOrderStatus(int orderId, String status) {
+        boolean result = false;
+        Connection conn = null;
+        PreparedStatement pstmt = null;
+
+        try {
+            Class.forName("com.mysql.cj.jdbc.Driver");
+            conn = DriverManager.getConnection(DB_URL, DB_USER, DB_PASS);
+            String sql = "UPDATE orders SET status = ? WHERE order_id = ?";
+            pstmt = conn.prepareStatement(sql);
+            pstmt.setString(1, status);
+            pstmt.setInt(2, orderId);
+
+            int rows = pstmt.executeUpdate();
+            if (rows > 0) {
+                result = true;
+            }
+        } catch (Exception e) {
+            e.printStackTrace();
+        } finally {
+            try { if (pstmt != null) pstmt.close(); } catch (Exception e) {}
+            try { if (conn != null) conn.close(); } catch (Exception e) {}
+        }
+        return result;
+    }
 }

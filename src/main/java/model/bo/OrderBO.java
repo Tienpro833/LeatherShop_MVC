@@ -1,5 +1,7 @@
 package model.bo;
 
+import java.util.ArrayList;
+import java.util.Arrays;
 import java.util.List;
 import java.util.Map;
 import model.bean.CartItem;
@@ -43,5 +45,35 @@ public class OrderBO {
 
     public List<OrderDetail> getOrderDetails(int orderId) {
         return orderDAO.getOrderDetailsByOrderId(orderId);
+    }
+
+    // Buổi 10 - Phần A2: Lấy toàn bộ đơn hàng có kiểm tra quyền Admin
+    public List<Order> getAllOrders(User currentUser) {
+        if (currentUser == null || !currentUser.isRoles()) {
+            return new ArrayList<>();
+        }
+        return orderDAO.getAllOrders();
+    }
+
+    // Buổi 10 - Phần A2: Cập nhật trạng thái đơn hàng có kiểm tra quyền Admin
+    public String changeOrderStatus(User currentUser, int orderId, String newStatus) {
+        if (currentUser == null || !currentUser.isRoles()) {
+            return "Truy cập bị từ chối! Chỉ Admin mới có quyền cập nhật trạng thái đơn hàng.";
+        }
+        if (orderId <= 0) {
+            return "Mã đơn hàng không hợp lệ!";
+        }
+        List<String> validStatuses = Arrays.asList(
+            "Chờ xác nhận", "Đang giao hàng", "Đã giao hàng", "Đã hủy"
+        );
+        if (newStatus == null || !validStatuses.contains(newStatus.trim())) {
+            return "Trạng thái đơn hàng không hợp lệ!";
+        }
+
+        boolean isUpdated = orderDAO.updateOrderStatus(orderId, newStatus.trim());
+        if (isUpdated) {
+            return "SUCCESS";
+        }
+        return "Cập nhật trạng thái đơn hàng #" + orderId + " thất bại!";
     }
 }
