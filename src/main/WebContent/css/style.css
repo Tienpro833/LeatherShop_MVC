@@ -1,0 +1,119 @@
+/* ===== LeatherShop MVC - style.css (Chansina - Buổi 2) ===== */
+* { margin: 0; padding: 0; box-sizing: border-box; }
+
+body {
+    font-family: "Segoe UI", Tahoma, Arial, sans-serif;
+    background-color: #faf6f3;
+    color: #3e2723;
+    line-height: 1.5;
+    font-size: 15px;
+}
+
+a { text-decoration: none; color: inherit; }
+img { max-width: 100%; }
+
+/* ---------- Header ---------- */
+.site-header {
+    background-color: #3e2723;
+    color: #ffe0b2;
+    box-shadow: 0 2px 6px rgba(0, 0, 0, 0.25);
+}
+.header-top {
+    max-width: 1180px;
+    margin: 0 auto;
+    padding: 12px 20px;
+    display: flex;
+    flex-wrap: wrap;
+    justify-content: space-between;
+    align-items: center;
+    gap: 10px;
+}
+.site-logo { font-size: 22px; font-weight: 700; color: #ffe0b2; letter-spacing: 0.5px; }
+.welcome-text { font-size: 14px; color: #efebe9; }
+.welcome-text strong { color: #ffcc80; }
+.role-tag {
+    display: inline-block; margin-left: 6px; padding: 1px 9px;
+    border-radius: 10px; font-size: 12px; font-weight: 600;
+    background: #8d6e63; color: #fff;
+}
+.role-tag.admin { background: #bf360c; }
+
+.site-nav { background-color: #4e342e; }
+.nav-inner {
+    max-width: 1180px; margin: 0 auto; padding: 0 20px;
+    display: flex; flex-wrap: wrap; gap: 2px;
+}
+.site-nav a {
+    color: #efebe9; padding: 10px 14px; font-size: 14.5px; font-weight: 500;
+    transition: background-color 0.2s;
+}
+.site-nav a:hover { background-color: #6d4c41; color: #fff; }
+.site-nav a.nav-admin { color: #ffcc80; }
+.site-nav a.nav-right { margin-left: auto; }
+
+/* ---------- Nội dung & Footer ---------- */
+.main-content { max-width: 1180px; margin: 0 auto; padding: 24px 20px; min-height: 62vh; }
+.site-footer { background-color: #3e2723; color: #d7ccc8; text-align: center; padding: 18px 12px; font-size: 13.5px; margin-top: 30px; }
+.site-footer strong { color: #ffe0b2; }
+
+/* ---------- Nút bấm (dùng chung cho mọi trang) ---------- */
+.btn {
+    display: inline-block; background-color: #6d4c41; color: #fff;
+    border: 1px solid #6d4c41; border-radius: 5px; padding: 9px 18px;
+    font-size: 14.5px; font-weight: 600; font-family: inherit;
+    cursor: pointer; text-align: center; transition: background-color 0.2s;
+}
+.btn:hover { background-color: #4e342e; border-color: #4e342e; }
+.btn-outline { background-color: transparent; color: #4e342e; border: 1px solid #8d6e63; }
+.btn-outline:hover { background-color: #4e342e; color: #fff; }
+.btn-success { background-color: #2e7d32; border-color: #2e7d32; }
+.btn-success:hover { background-color: #1b5e20; border-color: #1b5e20; }
+.btn-danger { background-color: #c62828; border-color: #c62828; }
+.btn-danger:hover { background-color: #8e0000; border-color: #8e0000; }
+.btn-warning { background-color: #ef6c00; border-color: #ef6c00; }
+.btn-warning:hover { background-color: #bf360c; border-color: #bf360c; }
+
+/* ---------- Bảng dữ liệu ---------- */
+.data-table {
+    width: 100%; border-collapse: collapse; background-color: #fff;
+    border: 1px solid #d7ccc8; border-radius: 6px; overflow: hidden;
+}
+.data-table th { background-color: #5d4037; color: #fff; padding: 11px 12px; text-align: left; font-size: 14px; }
+.data-table td { padding: 10px 12px; border-bottom: 1px solid #efebe9; font-size: 14px; vertical-align: middle; }
+.data-table tbody tr:hover { background-color: #faf6f3; }
+
+/* ---------- Trang chi tiết sản phẩm & tài khoản cá nhân (Chansina) ---------- */
+.card { background: #fff; border: 1px solid #d7ccc8; border-radius: 8px; padding: 22px; margin-bottom: 20px; box-shadow: 0 2px 6px rgba(0, 0, 0, 0.06); }
+.card h3 { color: #3e2723; margin-bottom: 14px; }
+.breadcrumb { font-size: 13.5px; color: #6d4c41; margin-bottom: 14px; }
+.breadcrumb a { color: #bf360c; font-weight: 600; }
+.detail-wrap { display: flex; flex-wrap: wrap; gap: 28px; }
+.detail-img { flex: 0 0 380px; max-width: 100%; height: 340px; background: #efebe9; border-radius: 8px; overflow: hidden; }
+.detail-img img { width: 100%; height: 100%; object-fit: cover; }
+.detail-info { flex: 1; min-width: 260px; }
+.detail-info h2 { color: #3e2723; font-size: 26px; margin-bottom: 8px; }
+.detail-cate { display: inline-block; background: #efebe9; color: #5d4037; padding: 3px 12px; border-radius: 12px; font-size: 13px; font-weight: 600; margin-bottom: 12px; }
+.detail-price { font-size: 28px; font-weight: 700; color: #bf360c; margin-bottom: 10px; }
+.detail-desc { color: #5d4037; margin: 12px 0 18px; white-space: pre-line; }
+.stock-ok { color: #2e7d32; font-weight: 600; }
+.stock-out { color: #c62828; font-weight: 600; }
+.qty-input { width: 80px; padding: 9px; border: 1px solid #bcaaa4; border-radius: 5px; font-size: 14.5px; }
+.buy-row { display: flex; flex-wrap: wrap; gap: 10px; align-items: center; margin-top: 8px; }
+
+.form-group { margin-bottom: 15px; }
+.form-group label { display: block; font-weight: 600; margin-bottom: 5px; color: #4e342e; }
+.form-group input, .form-group textarea {
+    width: 100%; padding: 9px 11px; border: 1px solid #bcaaa4;
+    border-radius: 5px; font-size: 14.5px; font-family: inherit;
+}
+.form-group input[readonly] { background: #efebe9; color: #6d4c41; }
+.form-hint { font-size: 12.5px; color: #8d6e63; margin-top: 3px; }
+.msg-success { background: #e8f5e9; color: #2e7d32; border: 1px solid #a5d6a7; padding: 11px 14px; border-radius: 5px; margin-bottom: 16px; font-weight: 600; }
+.msg-error { background: #ffebee; color: #c62828; border: 1px solid #ef9a9a; padding: 11px 14px; border-radius: 5px; margin-bottom: 16px; font-weight: 600; }
+.profile-grid { display: flex; flex-wrap: wrap; gap: 20px; }
+.profile-grid .card { flex: 1; min-width: 300px; }
+
+@media (max-width: 640px) {
+    .site-nav a.nav-right { margin-left: 0; }
+    .detail-img { flex: 1 1 100%; height: 260px; }
+}
